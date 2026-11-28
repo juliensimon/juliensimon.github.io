@@ -15,7 +15,7 @@ import io
 import re
 import time
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 import requests
 from PIL import Image
@@ -30,6 +30,15 @@ USER_AGENT = (
 
 # Default delay between downloads (seconds)
 DOWNLOAD_DELAY = 0.2
+
+# Hosts an image may be fetched from. Seen in the live feed: every <img> is a substackcdn.com
+# /image/fetch/ wrapper around a substack-post-media.s3.amazonaws.com object. A host matches when it
+# equals an entry or ends with "." + entry; never by substring. The S3 entry is one bucket, not
+# amazonaws.com, so no other bucket or service is reachable.
+ALLOWED_IMAGE_HOSTS = ('substackcdn.com', 'substack-post-media.s3.amazonaws.com')
+
+# Redirects followed by hand, each hop checked against the allowlist
+MAX_REDIRECTS = 3
 
 # WebP quality setting (matches existing pattern in download_images.py)
 WEBP_QUALITY = 85
@@ -62,9 +71,30 @@ def unwrap_substack_cdn_url(url: str) -> str:
     return url
 
 
+def is_allowed_image_url(url: str) -> bool:
+    """
+    True only for an https URL, on the default port, whose host is on the allowlist.
+
+    The feed is remote input: this keeps the sync from fetching internal addresses
+    (169.254.169.254, localhost) or arbitrary hosts named in a post.
+    """
+    try:
+        parts = urlparse(url)
+        host = (parts.hostname or '').lower()
+        port = parts.port
+    except ValueError:
+        return False
+    if parts.scheme != 'https' or port not in (None, 443):
+        return False
+    return any(host == h or host.endswith('.' + h) for h in ALLOWED_IMAGE_HOSTS)
+
+
 def download_image(url: str, timeout: int = 30) -> bytes | None:
     """
-    Download an image from a URL.
+    Download an image from a URL on the allowlist.
+
+    Redirects are followed by hand (up to MAX_REDIRECTS) and each hop must also
+    be on the allowlist, so a redirect cannot leave it.
 
     Args:
         url: The image URL
@@ -80,7 +110,19 @@ def download_image(url: str, timeout: int = 30) -> bytes | None:
     }
 
     try:
-        response = requests.get(url, headers=headers, timeout=timeout)
+        for _ in range(MAX_REDIRECTS + 1):
+            if not is_allowed_image_url(url):
+                print(f"    Refused (host or scheme not allowed): {url[:120]}")
+                return None
+            response = requests.get(url, headers=headers, timeout=timeout, allow_redirects=False)
+            location = response.headers.get('location')
+            if response.status_code in (301, 302, 303, 307, 308) and location:
+                url = urljoin(url, location)
+                continue
+            break
+        else:
+            print(f"    Refused (too many redirects): {url[:120]}")
+            return None
         response.raise_for_status()
 
         # Verify it's actually an image

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal website for Julien Simon (julien.org), an AI Operating Partner at Fortino Capital. The site is built with Next.js 15 and deployed to GitHub Pages via GitHub Actions.
+Personal website for Julien Simon (julien.org), an AI Operating Partner at Fortino Capital. The site is built with Next.js 16 and deployed to GitHub Pages via GitHub Actions.
 
 ## Development Commands
 
@@ -34,10 +34,10 @@ cd scripts
 ## Architecture
 
 ### Next.js Application (`/next-site/`)
-The main site is a Next.js 15 app with static export (`output: 'export'`).
+The main site is a Next.js 16 app with static export (`output: 'export'`).
 
 **Tech Stack:**
-- Next.js 15 with App Router
+- Next.js 16 (Turbopack build) with App Router
 - React 19
 - TypeScript
 - Tailwind CSS 4

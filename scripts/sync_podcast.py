@@ -60,7 +60,10 @@ BLOCK = re.compile(r"[ \t]*" + re.escape(START) + r".*?" + re.escape(END) + r"\n
 def fetch_feed(url: str = FEED_URL) -> str:
     request = urllib.request.Request(url, headers={"User-Agent": "julien.org sync_podcast"})
     with urllib.request.urlopen(request, timeout=30) as response:
-        return response.read().decode("utf-8")
+        raw = response.read(MAX_FEED_BYTES + 1)   # never hold more than the cap in memory
+    if len(raw) > MAX_FEED_BYTES:
+        raise ValueError("not a feed this script reads: too large")
+    return raw.decode("utf-8")
 
 
 def _ours(url: str, suffix: str) -> bool:
@@ -292,8 +295,36 @@ AI-generated narration of it.</description><itunes:image href="https://{AUDIO_HO
         except ValueError:
             continue
         raise AssertionError("a feed with a DTD or of absurd size was parsed")
+    # The download itself is capped: an oversized body is refused after MAX_FEED_BYTES + 1 bytes are read.
+    class _Body:
+        def __init__(self, size: int) -> None:
+            self.size, self.asked = size, None
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def read(self, n: int = -1) -> bytes:
+            self.asked = n
+            return b"x" * (self.size if n < 0 else min(n, self.size))
+
+    real_urlopen = urllib.request.urlopen
+    try:
+        for size, ok in ((10, True), (MAX_FEED_BYTES + 10, False)):
+            body = _Body(size)
+            urllib.request.urlopen = lambda *a, _b=body, **k: _b
+            try:
+                fetch_feed()
+                assert ok, "an oversized feed download was accepted"
+            except ValueError:
+                assert not ok, "a small feed download was refused"
+            assert body.asked == MAX_FEED_BYTES + 1, "the download is not capped"
+    finally:
+        urllib.request.urlopen = real_urlopen
     print("ok: insert, idempotence, moved audio, removal, foreign host refused, body untouched, DTD refused, "
-          "structured data, episode list, llms section")
+          "download capped, structured data, episode list, llms section")
 
 
 def main() -> None:

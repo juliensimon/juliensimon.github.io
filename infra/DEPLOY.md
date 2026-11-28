@@ -34,6 +34,8 @@ script fetches at run time (it missed the Umami and Hugging Face redirect hosts 
 
 - `node --test infra/test_site_fn.mjs` (routing function)
 - `uvx --with requests pytest infra/test_sync_youtube_feed.py -q` (feed guard in `sync_youtube.py`)
+- `uvx --with requests --with pillow pytest infra/test_substack_image_handler.py -q` (host allowlist in `substack_image_handler.py`)
+- `python3 scripts/sync_podcast.py --selftest`
 - `python3 -I infra/check_csp.py next-site/out`
 - `python3 -I infra/gen_pages.py next-site/out` (rewrites the page list in `site-fn.js`)
 
