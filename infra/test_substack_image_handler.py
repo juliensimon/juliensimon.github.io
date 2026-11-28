@@ -35,6 +35,59 @@ def test_refused_urls(url: str) -> None:
     assert not sih.is_allowed_image_url(url)
 
 
+REAL_CDN = (
+    "https://substackcdn.com/image/fetch/w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/"
+    "https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fabc.png"
+)
+
+
+def test_real_shaped_cdn_url_passes() -> None:
+    assert sih.is_allowed_image_url(REAL_CDN)
+
+
+@pytest.mark.parametrize("url", [
+    "https://substackcdn.com\\@evil.example/x",          # backslash before @: urlparse and urllib3 disagree
+    "https://substackcdn.com\\x.png",                    # any backslash
+    "https://user:pw@substackcdn.com/x",                  # userinfo on an allowed host
+    "https://substackcdn.com/x y.png",                    # space
+    "https://substackcdn.com/x\ty.png",                   # tab
+    "https://substackcdn.com/x\ny.png",                   # newline
+    "https://substackcdn.com/x\x00y.png",                 # NUL
+    "https://substackcdn.com/x\x7fy.png",                 # DEL
+    " https://substackcdn.com/x.png",                     # leading space
+])
+def test_parser_confusion_urls_refused(url: str) -> None:
+    assert not sih.is_allowed_image_url(url)
+
+
+def test_guard_host_matches_requests_host() -> None:
+    """The host the guard checks is the host urllib3 (used by requests) would connect to."""
+    from urllib3.util import parse_url
+
+    for url in (CDN, S3, REAL_CDN):
+        assert sih.is_allowed_image_url(url)
+        assert parse_url(url).host == sih.urlparse(url).hostname
+
+
+def test_urllib3_parse_error_refuses(monkeypatch: pytest.MonkeyPatch) -> None:
+    from urllib3.exceptions import LocationParseError
+
+    def boom(_url: str):
+        raise LocationParseError(_url)
+
+    monkeypatch.setattr(sih, "parse_url", boom)
+    assert not sih.is_allowed_image_url(S3)
+
+
+def test_urllib3_host_disagreement_refuses(monkeypatch: pytest.MonkeyPatch) -> None:
+    class Fake:
+        scheme = "https"
+        host = "evil.example"
+
+    monkeypatch.setattr(sih, "parse_url", lambda _u: Fake())
+    assert not sih.is_allowed_image_url(S3)
+
+
 class FakeResponse:
     def __init__(self, status: int = 200, location: str = "", body: bytes = b"img") -> None:
         self.status_code = status

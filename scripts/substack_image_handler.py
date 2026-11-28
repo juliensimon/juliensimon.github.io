@@ -19,6 +19,8 @@ from urllib.parse import unquote, urljoin, urlparse
 
 import requests
 from PIL import Image
+from urllib3.exceptions import LocationParseError
+from urllib3.util import parse_url
 
 
 # User agent for image downloads
@@ -78,13 +80,22 @@ def is_allowed_image_url(url: str) -> bool:
     The feed is remote input: this keeps the sync from fetching internal addresses
     (169.254.169.254, localhost) or arbitrary hosts named in a post.
     """
+    # urlparse and urllib3 (which requests uses) can disagree on the host of an odd string, so
+    # refuse the characters they disagree on, and then require both parsers to name the same host.
+    if '\\' in url or any(ord(c) < 0x21 or ord(c) == 0x7F for c in url):
+        return False
     try:
         parts = urlparse(url)
         host = (parts.hostname or '').lower()
         port = parts.port
-    except ValueError:
+        if '@' in parts.netloc or parts.username is not None or parts.password is not None:
+            return False
+        fetched = parse_url(url)
+    except (ValueError, LocationParseError):
         return False
     if parts.scheme != 'https' or port not in (None, 443):
+        return False
+    if (fetched.scheme or '').lower() != 'https' or (fetched.host or '').lower() != host:
         return False
     return any(host == h or host.endswith('.' + h) for h in ALLOWED_IMAGE_HOSTS)
 
