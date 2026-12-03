@@ -19,6 +19,27 @@ type LatestUpdate = {
 
 const LATEST_UPDATES: LatestUpdate[] = [
   {
+    title: 'Amazon Ergo: The Bedrock Clause',
+    href: '/blog/industry-perspectives/2026-12-03_amazon-ergo-the-bedrock-clause/',
+    date: 'December 3, 2026',
+    summary: 'Amazon\'s open-weights Ergo model is free to download. Its license makes API hosts above $20 million a year sign with Amazon first.',
+    icon: 'article',
+  },
+  {
+    title: 'The Chip Is Sovereign. The Code Isn’t.',
+    href: '/blog/industry-perspectives/2026-12-01_the-chip-is-sovereign-the-code-isnt/',
+    date: 'December 1, 2026',
+    summary: 'China Telecom\'s Xing4.1 ran on 8,192 Huawei Ascend chips with no NVIDIA hardware. Its training tool and Huawei\'s own license files tell a different story.',
+    icon: 'article',
+  },
+  {
+    title: 'Mistral Vibe and Le Chonk: The World’s Second-Best Open Duo',
+    href: '/blog/industry-perspectives/2026-11-20_mistral-vibe-and-le-chonk-the-worlds-second-best-open-duo/',
+    date: 'November 20, 2026',
+    summary: 'On November 17th, 2026, Mistral called Vibe with Large 4 the world\'s best open coding duo. Artificial Analysis ranks Kimi K3.1 Pro 8 points ahead.',
+    icon: 'article',
+  },
+  {
     title: 'Secure Your AI Agent\'s Production Access with Teleport',
     href: '/youtube/2026/20261116_Secure_Your_AI_Agents_Production_Access_with_Teleport.html',
     date: 'November 16, 2026',
@@ -30,27 +51,6 @@ const LATEST_UPDATES: LatestUpdate[] = [
     href: '/blog/industry-perspectives/2026-11-11_mistral-large-4-where-did-the-41-go/',
     date: 'November 11, 2026',
     summary: 'Artificial Analysis removed the run behind Mistral\'s headline coding score. Mistral\'s release page, model card, and technical report still cite it.',
-    icon: 'article',
-  },
-  {
-    title: 'Mistral Large 4 Weights: The Score Comes With the Harness',
-    href: '/blog/industry-perspectives/2026-11-01_mistral-large-4-weights-the-score-comes-with-the-harness/',
-    date: 'November 1, 2026',
-    summary: 'Mistral Large 4\'s weights landed October 29th, 2026. Its Terminal-Bench 41 comes from Mistral\'s own coding agent; in a generic agent it scores 25.',
-    icon: 'article',
-  },
-  {
-    title: 'GeForce vs Workstation GPUs: NVIDIA’s Half Rate, Priced',
-    href: '/blog/industry-perspectives/2026-10-28_geforce-vs-workstation-gpus-nvidias-half-rate-priced/',
-    date: 'October 28, 2026',
-    summary: 'NVIDIA sells one chip at two training speeds, and the unlocks prove it\'s a setting. Even capped, GeForce wins per dollar to buy.',
-    icon: 'article',
-  },
-  {
-    title: 'Exploring Apple’s On-Device Model: Twenty Billion Parameters in Flash',
-    href: '/blog/industry-perspectives/2026-10-25_exploring-apples-on-device-model-twenty-billion-parameters-in-flash/',
-    date: 'October 25, 2026',
-    summary: 'Apple Intelligence\'s 20-billion-parameter model lives in flash and wakes a few experts per prompt. Your Mac gains memory and battery, not math.',
     icon: 'article',
   },
 ];

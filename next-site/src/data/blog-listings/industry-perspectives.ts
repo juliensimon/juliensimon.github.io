@@ -11,6 +11,27 @@ export interface IndustryArticle {
 
 export const INDUSTRY_PERSPECTIVES_ARTICLES: IndustryArticle[] = [
   {
+    title: 'Amazon Ergo: The Bedrock Clause',
+    slug: '2026-12-03_amazon-ergo-the-bedrock-clause',
+    date: '2026-12-03',
+    description: 'Amazon\'s open-weights Ergo model is free to download. Its license makes API hosts above $20 million a year sign with Amazon first.',
+    originalUrl: 'https://www.airealist.ai/p/amazon-ergo-license-bedrock-clause',
+  },
+  {
+    title: 'The Chip Is Sovereign. The Code Isn\'t.',
+    slug: '2026-12-01_the-chip-is-sovereign-the-code-isnt',
+    date: '2026-12-01',
+    description: 'China Telecom\'s Xing4.1 ran on 8,192 Huawei Ascend chips with no NVIDIA hardware. Its training tool and Huawei\'s own license files tell a different story.',
+    originalUrl: 'https://www.airealist.ai/p/the-ai-chips-are-sovereign-the-code-isnt',
+  },
+  {
+    title: 'Mistral Vibe and Le Chonk: The World\'s Second-Best Open Duo',
+    slug: '2026-11-20_mistral-vibe-and-le-chonk-the-worlds-second-best-open-duo',
+    date: '2026-11-20',
+    description: 'On November 17th, 2026, Mistral called Vibe with Large 4 the world\'s best open coding duo. Artificial Analysis ranks Kimi K3.1 Pro 8 points ahead.',
+    originalUrl: 'https://www.airealist.ai/p/mistral-vibe-large-4-best-open-duo',
+  },
+  {
     title: 'Mistral Large 4: Where Did the 41 Go?',
     slug: '2026-11-11_mistral-large-4-where-did-the-41-go',
     date: '2026-11-11',

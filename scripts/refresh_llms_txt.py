@@ -38,6 +38,7 @@ CATEGORY_LABELS = {
     'AWS Medium Posts': ('AWS Medium Posts', 'AWS Medium Posts'),
     'Medium Articles': ('Medium Articles', 'Medium Posts'),
     'Legacy Blog Posts': ('Legacy Blog Posts', 'Legacy Blog Posts'),
+    'Solfird AI Blog': ('Solfird AI Blog', 'Solfird AI Blog Posts'),
 }
 
 

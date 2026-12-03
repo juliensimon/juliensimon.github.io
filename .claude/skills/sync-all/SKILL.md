@@ -1,6 +1,6 @@
 ---
 name: sync-all
-description: Sync Substack + YouTube + podcast players + GitHub repo stats + HF dataset count, build, commit, push, and deploy in one go
+description: Sync Substack + Solfird blog links + YouTube + podcast players + GitHub repo stats + HF dataset count, build, commit, push, and deploy in one go
 ---
 
 Run a full content sync: fetch new Substack posts, YouTube videos, GitHub repo stats, and Hugging Face dataset count, build the site, commit, push, and monitor deployment.
@@ -20,6 +20,21 @@ Run a full content sync: fetch new Substack posts, YouTube videos, GitHub repo s
    ```
 
 3. Report what was synced (post titles, dates).
+
+### Phase 1b: Solfird AI Blog (links only)
+
+The Solfird AI lab blog (https://solfird.ai/blog/) is listed here as links to solfird.ai. Nothing is
+copied: no HTML, no images. `scripts/sync_solfird.py` reads `https://solfird.ai/feed.xml`, keeps the
+posts under `/blog/` (reports under `/reports/` are not listed), rewrites
+`next-site/src/data/blog-listings/solfird.ts`, and keeps three counts in step (the Solfird line and
+`TOTAL_ARTICLES` in `publications.ts`, and the "Technical Posts" metric in `constants.ts`). Stdlib only:
+
+```bash
+python3 scripts/sync_solfird.py --dry-run
+python3 scripts/sync_solfird.py
+```
+
+Report the posts listed. A feed that cannot be read changes nothing: carry on.
 
 ### Phase 2: YouTube Sync
 
@@ -117,7 +132,7 @@ synced a moment ago gets its player if its episode is already out.
 16. If anything was synced in Phase 1, 2, 2b, 3, or 4:
     - Stage all sync-related files (new HTML pages, updated data files, updated index pages)
     - That includes article pages changed by `scripts/sync_podcast.py` in Phase 2b
-    - Commit with a message like: `Sync N Substack posts, M YouTube videos, repo stats, and dataset count`
+    - Commit with a message like: `Sync N Substack posts, M Solfird blog links, K YouTube videos, repo stats, and dataset count`
    - Push to origin master
    - Monitor the deployment:
      ```bash

@@ -124,6 +124,11 @@ also the person's `sameAs` in the structured data and a show is not a profile.
 Only an https address on `podcast.julien.org` is ever written (`.mp3` for audio, `.jpg` for an
 image), and feed text goes into the structured data with `<` escaped. `--selftest` covers all of it.
 
+A fourth, `scripts/sync_solfird.py` (stdlib only), lists the Solfird AI blog posts at `/blog-posts/solfird`
+as links to solfird.ai, from `https://solfird.ai/feed.xml`. **No local copy of a Solfird post is kept**
+(Julien, 2026-12-03): the data file `blog-listings/solfird.ts` holds title, link, date and the feed's
+description, and no `localHref`. Reports (`/reports/`) are not listed. `/sync-all` runs it as Phase 1b.
+
 `next-site/cleanup.py` is **not** one of these. It rewrites every HTML file under `public/blog/`
 and `public/youtube/` in place, with no dry-run and no confirmation, and its `BASE_DIR` currently
 points at a directory that no longer exists — so today it is inert. Repointing it arms a bulk

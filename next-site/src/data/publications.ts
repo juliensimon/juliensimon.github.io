@@ -9,7 +9,7 @@ export interface PublicationCategory {
 export const PUBLICATION_CATEGORIES: PublicationCategory[] = [
   {
     name: 'The AI Realist (Industry Perspectives)',
-    count: 107,
+    count: 110,
     description: 'Practical AI analysis for builders, operators, and investors. Published on The AI Realist newsletter.',
     href: '/blog/industry-perspectives/',
     dateRange: '2021 - Present',
@@ -50,6 +50,13 @@ export const PUBLICATION_CATEGORIES: PublicationCategory[] = [
     dateRange: '2017 - 2021',
   },
   {
+    name: 'Solfird AI Blog',
+    count: 5,
+    description: 'Technical posts on open models from the Solfird AI lab blog. Links to solfird.ai.',
+    href: '/blog-posts/solfird',
+    dateRange: 'November 2026 - Present',
+  },
+  {
     name: 'Legacy Blog Posts',
     count: 90,
     description: 'Pre-AWS technical articles archive.',
@@ -58,4 +65,4 @@ export const PUBLICATION_CATEGORIES: PublicationCategory[] = [
   },
 ];
 
-export const TOTAL_ARTICLES = 505;
+export const TOTAL_ARTICLES = 513;

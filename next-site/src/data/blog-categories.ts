@@ -5,6 +5,7 @@ import { ARCEE_POSTS } from './blog-listings/arcee';
 import { HUGGINGFACE_POSTS } from './blog-listings/huggingface';
 import { MEDIUM_POSTS } from './blog-listings/medium';
 import { LEGACY_POSTS } from './blog-listings/legacy';
+import { SOLFIRD_POSTS } from './blog-listings/solfird';
 
 export interface BlogCategory {
   slug: string;
@@ -55,6 +56,14 @@ export const BLOG_CATEGORIES: Record<string, BlogCategory> = {
     description: `${MEDIUM_POSTS.length} technical deep-dives on machine learning, AI, and cloud computing on Medium.`,
     keywords: ['Medium blog', 'AI articles', 'machine learning tutorials', 'tech blog'],
     posts: MEDIUM_POSTS,
+  },
+  solfird: {
+    slug: 'solfird',
+    title: 'Solfird AI Blog Posts',
+    subtitle: `${SOLFIRD_POSTS.length} technical posts on open models from the Solfird AI blog`,
+    description: `${SOLFIRD_POSTS.length} technical posts on open models, mixture-of-experts architectures, quantization and local coding models, on the Solfird AI blog. Links to solfird.ai.`,
+    keywords: ['Solfird AI', 'open models', 'mixture of experts', 'quantization', 'local models'],
+    posts: SOLFIRD_POSTS,
   },
   legacy: {
     slug: 'legacy',
