@@ -15,6 +15,13 @@ export const PUBLICATION_CATEGORIES: PublicationCategory[] = [
     dateRange: '2021 - Present',
   },
   {
+    name: 'Solfird AI Blog',
+    count: 5,
+    description: 'Technical posts on open models from the Solfird AI lab blog. Links to solfird.ai.',
+    href: '/blog-posts/solfird',
+    dateRange: 'November 2026 - Present',
+  },
+  {
     name: 'Arcee AI',
     count: 16,
     description: 'Technical articles as VP & Chief Evangelist at Arcee AI.',
@@ -48,13 +55,6 @@ export const PUBLICATION_CATEGORIES: PublicationCategory[] = [
     description: 'Personal technical deep-dives on machine learning and cloud computing.',
     href: '/blog-posts/medium',
     dateRange: '2017 - 2021',
-  },
-  {
-    name: 'Solfird AI Blog',
-    count: 5,
-    description: 'Technical posts on open models from the Solfird AI lab blog. Links to solfird.ai.',
-    href: '/blog-posts/solfird',
-    dateRange: 'November 2026 - Present',
   },
   {
     name: 'Legacy Blog Posts',
