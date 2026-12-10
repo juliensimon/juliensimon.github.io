@@ -14,7 +14,7 @@ export interface LatestVideo {
 
 export const YOUTUBE_STATS = {
   totalVideos: 463,
-  subscriberCount: 583, // numeric value in thousands for MetricCard
+  subscriberCount: 588, // numeric value in thousands for MetricCard
   channelUrl: 'https://youtube.com/@juliensimonfr',
   yearsOfContent: 15,
 } as const;

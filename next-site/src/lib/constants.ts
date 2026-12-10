@@ -47,8 +47,8 @@ export const NAV_ITEMS = [
 // - YOUTUBE_STATS.subscriberCount in youtube.ts (YouTube Subscribers)
 // Run `npm run validate` to check for mismatches
 export const METRICS = [
-  { value: 513, suffix: '', label: 'Technical Posts' },
+  { value: 514, suffix: '', label: 'Technical Posts' },
   { value: 694, suffix: '', label: 'Speaking Engagements' },
-  { value: 583, suffix: 'K', label: 'YouTube Subscribers' },
+  { value: 588, suffix: 'K', label: 'YouTube Subscribers' },
   { value: 30, suffix: '', label: 'Years Experience' },
 ] as const;

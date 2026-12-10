@@ -19,6 +19,13 @@ type LatestUpdate = {
 
 const LATEST_UPDATES: LatestUpdate[] = [
   {
+    title: 'Kafka in the Cloud (No, Not That Kafka)',
+    href: '/blog/industry-perspectives/2026-12-09_kafka-in-the-cloud-no-not-that-kafka/',
+    date: 'December 9, 2026',
+    summary: 'AWS and Microsoft Azure are the first DMA cloud gatekeepers. The June rules move your data, not the proprietary features Brussels says hold you.',
+    icon: 'article',
+  },
+  {
     title: 'Amazon Ergo: The Bedrock Clause',
     href: '/blog/industry-perspectives/2026-12-03_amazon-ergo-the-bedrock-clause/',
     date: 'December 3, 2026',
@@ -45,13 +52,6 @@ const LATEST_UPDATES: LatestUpdate[] = [
     date: 'November 16, 2026',
     summary: 'Claude Code gets its own Teleport identity: 15-minute certificates, one narrow role, its name in the audit log. PostgreSQL and Teleport each refuse a change.',
     icon: 'video',
-  },
-  {
-    title: 'Mistral Large 4: Where Did the 41 Go?',
-    href: '/blog/industry-perspectives/2026-11-11_mistral-large-4-where-did-the-41-go/',
-    date: 'November 11, 2026',
-    summary: 'Artificial Analysis removed the run behind Mistral\'s headline coding score. Mistral\'s release page, model card, and technical report still cite it.',
-    icon: 'article',
   },
 ];
 

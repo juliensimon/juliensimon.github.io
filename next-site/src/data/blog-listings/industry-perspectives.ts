@@ -11,6 +11,13 @@ export interface IndustryArticle {
 
 export const INDUSTRY_PERSPECTIVES_ARTICLES: IndustryArticle[] = [
   {
+    title: 'Kafka in the Cloud (No, Not That Kafka)',
+    slug: '2026-12-09_kafka-in-the-cloud-no-not-that-kafka',
+    date: '2026-12-09',
+    description: 'AWS and Microsoft Azure are the first DMA cloud gatekeepers. The June rules move your data, not the proprietary features Brussels says hold you.',
+    originalUrl: 'https://www.airealist.ai/p/amazon-microsoft-dma-cloud-gatekeepers',
+  },
+  {
     title: 'Amazon Ergo: The Bedrock Clause',
     slug: '2026-12-03_amazon-ergo-the-bedrock-clause',
     date: '2026-12-03',
